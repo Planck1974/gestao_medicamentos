@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Gestão de Medicamentos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .login-card {
+            animation: slideUp 0.5s ease-out;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .input-field {
+            transition: all 0.3s ease;
+        }
+        .input-field:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+        }
+        .btn-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+        .btn-login:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    
+    <div class="login-card bg-white rounded-3xl w-full max-w-md overflow-hidden">
+        
+        <!-- Cabeçalho com gradiente -->
+        <div class="bg-gradient-to-br from-blue-600 via-purple-600 to-purple-700 px-8 py-12 text-center text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10">
+                <div class="absolute top-10 left-10 w-32 h-32 bg-white rounded-full"></div>
+                <div class="absolute bottom-10 right-10 w-40 h-40 bg-white rounded-full"></div>
+            </div>
+            <div class="relative z-10">
+                <div class="text-7xl mb-4 animate-pulse">🏥</div>
+                <h1 class="text-3xl font-bold mb-3">Bem-vindo</h1>
+                <p class="text-blue-100 text-lg mb-1">Sistema de Gestão de Medicamentos</p>
+                <p class="text-blue-200 text-sm">Ministério da Saúde - MISAU</p>
+                <p class="text-blue-300 text-xs mt-2">República de Moçambique</p>
+            </div>
+        </div>
+        
+        <!-- Formulário -->
+        <div class="px-8 py-8">
+            
+            <!-- Mensagem de Erro -->
+            <div id="erro-login" class="hidden mb-5 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 rounded-r-lg">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-3">⚠️</span>
+                    <span id="erro-texto" class="text-sm font-medium"></span>
+                </div>
+            </div>
+
+            <!-- Mensagem de Sucesso -->
+            <div id="sucesso-login" class="hidden mb-5 p-4 bg-green-50 border-l-4 border-green-500 text-green-700 rounded-r-lg">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-3">✅</span>
+                    <span class="text-sm font-medium">Login bem-sucedido! Redirecionando...</span>
+                </div>
+            </div>
+            
+            <!-- Email -->
+            <div class="mb-6">
+                <label class="flex items-center text-gray-700 text-sm font-bold mb-2">
+                    <span class="mr-2">📧</span> Email
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-purple-500"
+                    placeholder="seu.email@misau.gov.mz"
+                    value="admin@misau.gov.mz"
+                >
+            </div>
+            
+            <!-- Senha -->
+            <div class="mb-6">
+                <label class="flex items-center text-gray-700 text-sm font-bold mb-2">
+                    <span class="mr-2">🔒</span> Senha
+                </label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="senha" 
+                        class="input-field w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-purple-500"
+                        placeholder="••••••••"
+                        value="Admin@123"
+                    >
+                    <button 
+                        type="button"
+                        onclick="toggleSenha()"
+                        class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition"
+                    >
+                        <span id="icone-olho" class="text-xl">👁️</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Lembrar -->
+            <div class="mb-6 flex items-center justify-between">
+                <label class="flex items-center cursor-pointer">
+                    <input type="checkbox" id="lembrar" class="w-4 h-4 text-purple-600 border-gray-300 rounded focus:ring-purple-500">
+                    <span class="ml-2 text-sm text-gray-600">Lembrar-me</span>
+                </label>
+                <a href="#" class="text-sm text-purple-600 hover:text-purple-800 font-medium">Esqueceu a senha?</a>
+            </div>
+            
+            <!-- Botão -->
+            <button 
+                type="button"
+                id="btn-login"
+                onclick="fazerLogin()"
+                class="btn-login w-full text-white py-4 px-4 rounded-xl font-bold text-lg shadow-lg"
+            >
+                Entrar no Sistema
+            </button>
+            
+            <!-- Divisor -->
+            <div class="relative my-6">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-gray-200"></div>
+                </div>
+                <div class="relative flex justify-center text-sm">
+                    <span class="px-4 bg-white text-gray-500">Credenciais de teste</span>
+                </div>
+            </div>
+            
+            <!-- Credenciais -->
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-xl border border-purple-100">
+                <p class="text-xs text-gray-600 font-bold mb-3 flex items-center">
+                    <span class="mr-2">🔑</span> Use estas credenciais para testar:
+                </p>
+                <div class="space-y-2 text-xs">
+                    <div class="flex items-center justify-between p-2 bg-white rounded-lg">
+                        <span class="font-semibold text-purple-700">Admin</span>
+                        <span class="text-gray-600">admin@misau.gov.mz / Admin@123</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-white rounded-lg">
+                        <span class="font-semibold text-blue-700">MISAU</span>
+                        <span class="text-gray-600">gestor@misau.gov.mz / Misau@123</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 bg-white rounded-lg">
+                        <span class="font-semibold text-green-700">DPS</span>
+                        <span class="text-gray-600">dps.maputo@misau.gov.mz / Dps@123</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Rodapé -->
+        <div class="bg-gradient-to-r from-gray-50 to-gray-100 px-8 py-5 text-center border-t">
+            <p class="text-xs text-gray-500">
+                © 2024 MISAU - Ministério da Saúde de Moçambique
+            </p>
+            <p class="text-xs text-gray-400 mt-1">
+                Todos os direitos reservados
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleSenha() {
+            const input = document.getElementById('senha');
+            const icone = document.getElementById('icone-olho');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icone.textContent = '🔓';
+            } else {
+                input.type = 'password';
+                icone.textContent = '👁️';
+            }
+        }
+
+        async function fazerLogin() {
+            const btn = document.getElementById('btn-login');
+            const erroDiv = document.getElementById('erro-login');
+            const erroTexto = document.getElementById('erro-texto');
+            const sucessoDiv = document.getElementById('sucesso-login');
+            
+            erroDiv.classList.add('hidden');
+            sucessoDiv.classList.add('hidden');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-pulse">⏳ Entrando...</span>';
+            
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            
+            console.log('Login:', email);
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ email, senha })
+                });
+                
+                const dados = await response.json();
+                console.log('Resposta:', dados);
+                
+                if (response.ok) {
+                    sucessoDiv.classList.remove('hidden');
+                    localStorage.setItem('token', dados.token);
+                    localStorage.setItem('usuario', JSON.stringify(dados.usuario));
+                    
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    erroTexto.textContent = dados.erro || 'Email ou senha incorretos';
+                    erroDiv.classList.remove('hidden');
+                    btn.disabled = false;
+                    btn.textContent = 'Entrar no Sistema';
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                erroTexto.textContent = 'Erro de conexão. Verifique se o servidor está rodando.';
+                erroDiv.classList.remove('hidden');
+                btn.disabled = false;
+                btn.textContent = 'Entrar no Sistema';
+            }
+        }
+
+        // Enter para login
+        document.getElementById('senha').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') fazerLogin();
+        });
+        
+        document.getElementById('email').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') fazerLogin();
+        });
+    </script>
+</body>
+</html>
